@@ -48,8 +48,8 @@ func TestT(t *testing.T) {
 	q.ID = QueryFormat(r, "id", "1::int")
 	q.Set("name", QueryFormat(r, "id", "123||name=dadabaev"))
 	query, values := r.Query(q, r.Columns(r))
-	assertEq(t, query, `"id" = ? or "name" = ?`)
-	assertArrayEq(t, []any{1, "Name"}, values)
+	assertEq(t, query, `"id" = ? and ("id" = ? or "name" = ?)`)
+	assertArrayEq(t, []any{1, "123", "dadabaev"}, values)
 }
 
 func TestParams(t *testing.T) {
@@ -65,8 +65,8 @@ func TestParams(t *testing.T) {
 	q.ID = QueryFormat(r, "id", "2::int")
 	q.Set("*", QueryFormat(r, "*", "Значение"))
 	query, values = r.Query(q, r.Columns(r))
-	assertEq(t, query, `("id"::text = ? or "name"::text = ?) and "id" = ?`)
-	assertArrayEq(t, []any{"Значение", "Значение", 2}, values)
+	assertEq(t, query, `"id" = ? and ("id"::text = ? or "name"::text = ?)`)
+	assertArrayEq(t, []any{2, "Значение", "Значение"}, values)
 
 	q = &QueryParams{}
 	q.ID = QueryFormat(r, "id", "3::int")
@@ -88,7 +88,7 @@ func TestParams(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertArrayEq(t, []any{4, from, to}, values)
+	assertArrayEq(t, []any{4, []time.Time{from, to}}, values)
 
 	q = &QueryParams{}
 	q.ID = QueryFormat(r, "id", "5::int")

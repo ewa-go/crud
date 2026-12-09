@@ -92,7 +92,7 @@ func (q *QueryParams) Set(key string, param *QueryParam) {
 	}
 	if param != nil {
 		q.m[key] = append(q.m[key], param)
-		q.values = append(q.values, param)
+		q.values = append(q.values, param) // TODO
 	}
 }
 
@@ -101,8 +101,17 @@ func (q *QueryParams) Get() map[string][]*QueryParam {
 	return q.m
 }
 
+// Удаление ключа qeury параметров
 func (q *QueryParams) Delete(key string) {
-	delete(q.m, key)
+	delete(q.m, key) // TODO
+	var tmp []*QueryParam
+	for _, record := range q.values {
+		if key == record.Key {
+			continue
+		}
+		tmp = append(tmp, record)
+	}
+	q.values = tmp
 }
 
 // GetParams Вернуть параметры

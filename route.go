@@ -209,7 +209,7 @@ func (r *CRUD) ReadHandler(c *ewa.Context, before BeforeHandler, after AfterHand
 
 		// Обработчик после обращению в бд
 		if after != nil {
-			if status, err = after(c, r, c.Identity, queryParams, record); err != nil {
+			if status, err = after(c, r, c.Identity, queryParams, &record); err != nil {
 				return r.Send(c, r, Read, status, err)
 			}
 		}
@@ -228,7 +228,7 @@ func (r *CRUD) ReadHandler(c *ewa.Context, before BeforeHandler, after AfterHand
 
 	// Обработчик после обращению в бд
 	if after != nil {
-		if status, err = after(c, r, c.Identity, queryParams, records); err != nil {
+		if status, err = after(c, r, c.Identity, queryParams, &records); err != nil {
 			return r.Send(c, r, Read, status, err)
 		}
 	}
@@ -269,7 +269,7 @@ func (r *CRUD) CreateHandler(c *ewa.Context, before BeforeHandler, after AfterHa
 
 	// Обработчик после обращению в бд
 	if after != nil {
-		if status, err = after(c, r, c.Identity, queryParams, result); err != nil {
+		if status, err = after(c, r, c.Identity, queryParams, &result); err != nil {
 			return r.Send(c, r, Created, status, err)
 		}
 	}
@@ -316,7 +316,7 @@ func (r *CRUD) UpdateHandler(c *ewa.Context, before BeforeHandler, after AfterHa
 
 	// Обработчик после обращению в бд
 	if after != nil {
-		if status, err = after(c, r, c.Identity, queryParams, result); err != nil {
+		if status, err = after(c, r, c.Identity, queryParams, &result); err != nil {
 			return r.Send(c, r, Updated, status, err)
 		}
 	}
@@ -359,7 +359,7 @@ func (r *CRUD) DeleteHandler(c *ewa.Context, before BeforeHandler, after AfterHa
 
 	// Обработчик после обращению в бд
 	if after != nil {
-		if status, err = after(c, r, c.Identity, queryParams, result); err != nil {
+		if status, err = after(c, r, c.Identity, queryParams, &result); err != nil {
 			return r.Send(c, r, Deleted, status, err)
 		}
 	}
